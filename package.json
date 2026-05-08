@@ -1,0 +1,32 @@
+{
+  "name": "stroomr-telemetry-collector",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build:registry": "node --import tsx scripts/build-registry.ts",
+    "build": "npm run build:registry && tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "node --import tsx src/index.ts",
+    "test": "node --import tsx --test src/adapters/homewizard/map-measurement.node-test.ts src/adapters/solaredge/map-overview.node-test.ts"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "dotenv": "^16.4.5",
+    "fastify": "^5.1.0",
+    "mqtt": "^5.10.3",
+    "pino": "^9.5.0",
+    "undici": "^7.2.0",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

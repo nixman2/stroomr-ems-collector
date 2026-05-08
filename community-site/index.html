@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Collector integration catalog</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 2rem; color: #111827; }
+      input { width: 100%; max-width: 36rem; padding: 0.6rem; border: 1px solid #d1d5db; border-radius: 8px; }
+      .grid { display: grid; gap: 1rem; margin-top: 1rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+      .card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 1rem; }
+      .tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.6rem; }
+      .tag { background: #f3f4f6; border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.75rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Collector integration catalog</h1>
+    <p>Search all supported API-based integrations from the generated registry.</p>
+    <input id="search" placeholder="Search by vendor, model, tag, or job type" />
+    <section id="results" class="grid"></section>
+    <script>
+      const state = { integrations: [] };
+      const searchInput = document.getElementById('search');
+      const results = document.getElementById('results');
+
+      function render(items) {
+        results.innerHTML = items.map((item) => `
+          <article class="card">
+            <h2>${item.displayName}</h2>
+            <p>${item.description}</p>
+            <p><strong>jobType:</strong> ${item.jobType}</p>
+            <p><strong>specSlug:</strong> ${item.specSlug}</p>
+            <p><a href="${item.documentationUrl}" target="_blank" rel="noreferrer">API docs</a></p>
+            <div class="tags">${item.tags.map((tag) => `<span class="tag">${tag}</span>`).join('')}</div>
+          </article>
+        `).join('');
+      }
+
+      function filter(query) {
+        const q = query.trim().toLowerCase();
+        if (!q) return state.integrations;
+        return state.integrations.filter((item) => {
+          const haystack = [
+            item.jobType,
+            item.specSlug,
+            item.vendor,
+            item.displayName,
+            item.description,
+            ...(item.tags || []),
+          ].join(' ').toLowerCase();
+          return haystack.includes(q);
+        });
+      }
+
+      searchInput.addEventListener('input', () => {
+        render(filter(searchInput.value));
+      });
+
+      fetch('../dist/collector-registry.min.json')
+        .then((res) => res.json())
+        .then((payload) => {
+          state.integrations = Array.isArray(payload.integrations) ? payload.integrations : [];
+          render(state.integrations);
+        });
+    </script>
+  </body>
+ </html>

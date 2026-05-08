@@ -1,0 +1,48 @@
+integrations:
+  - id: solaredge-site
+    jobType: solaredge_site
+    specSlug: solaredge_monitoring_v1
+    vendor: SolarEdge
+    displayName: SolarEdge monitoring API site power
+    description: Poll SolarEdge monitoring API /site/{id}/power (startTime, endTime, api_key) for live power; republish as MQTT telemetry.
+    documentationUrl: https://knowledge-center.solaredge.com/sites/kc/files/se_monitoring_api.pdf
+    tags: [solaredge, solar, cloud-api, power]
+    defaults:
+      baseUrl: http://localhost:3045
+      pollIntervalMs: 300000
+      minimumPollIntervalMs: 300000
+    credentialAuth:
+      anyOf:
+        - [bearerToken]
+        - [apiKey]
+      detail: Provide API key as bearerToken or apiKey
+    credentialFields:
+      - key: baseUrl
+        label: Base URL
+        required: false
+        type: text
+        placeholder: http://localhost:3045
+      - key: remoteSiteId
+        label: SolarEdge site id
+        required: true
+        type: text
+        placeholder: "1"
+      - key: bearerToken
+        label: API key (query param)
+        required: false
+        type: password
+        placeholder: local-dev-key
+        helpText: Or use apiKey field below.
+      - key: apiKey
+        label: API key (alternate)
+        required: false
+        type: password
+        placeholder: Same value as bearer if you split fields in UI.
+      - key: username
+        label: HTTP username
+        required: false
+        type: text
+      - key: password
+        label: HTTP password
+        required: false
+        type: password

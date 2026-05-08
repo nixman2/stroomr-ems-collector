@@ -1,0 +1,131 @@
+integrations:
+  - id: homewizard-p1
+    jobType: homewizard_p1
+    specSlug: homewizard_p1_api_v2
+    vendor: HomeWizard
+    displayName: HomeWizard P1 / kWh meter
+    description: Poll HomeWizard local API measurement endpoint.
+    documentationUrl: https://api-documentation.homewizard.com/docs/api/measurement
+    tags: [homewizard, p1, meter, local-api]
+    defaults:
+      baseUrl: ""
+      pollIntervalMs: 30000
+      minimumPollIntervalMs: 5000
+    credentialAuth:
+      anyOf:
+        - [bearerToken]
+        - [apiKey]
+        - [username, password]
+      detail: Provide bearerToken or apiKey, or username and password for Basic auth
+    credentialFields:
+      - key: baseUrl
+        label: Base URL
+        required: true
+        type: text
+        placeholder: http://192.168.1.50
+      - key: username
+        label: HTTP username
+        required: false
+        type: text
+        placeholder: Optional (Basic auth)
+      - key: password
+        label: HTTP password
+        required: false
+        type: password
+        placeholder: Optional
+      - key: apiKey
+        label: API key
+        required: false
+        type: password
+        placeholder: Alternative to bearer token
+      - key: bearerToken
+        label: API bearer token
+        required: false
+        type: password
+        helpText: Use bearer token or API key / Basic auth username+password.
+  - id: homewizard-p1-batteries
+    jobType: homewizard_p1_batteries
+    specSlug: homewizard_p1_batteries_api_v2
+    vendor: HomeWizard
+    displayName: HomeWizard P1 batteries
+    description: Poll HomeWizard batteries endpoint.
+    documentationUrl: https://api-documentation.homewizard.com/docs/api/batteries
+    tags: [homewizard, p1, batteries, local-api]
+    defaults:
+      baseUrl: ""
+      batteriesPath: /api/batteries
+      pollIntervalMs: 30000
+      minimumPollIntervalMs: 5000
+    credentialAuth:
+      anyOf:
+        - [bearerToken]
+        - [apiKey]
+        - [username, password]
+      detail: Provide bearerToken or apiKey, or username and password for Basic auth
+    credentialFields:
+      - key: baseUrl
+        label: Base URL
+        required: true
+        type: text
+        placeholder: http://192.168.1.50
+      - key: username
+        label: HTTP username
+        required: false
+        type: text
+      - key: password
+        label: HTTP password
+        required: false
+        type: password
+      - key: apiKey
+        label: API key
+        required: false
+        type: password
+      - key: bearerToken
+        label: API bearer token
+        required: false
+        type: password
+      - key: batteriesPath
+        label: Batteries path
+        required: false
+        type: text
+        placeholder: /api/batteries
+  - id: homewizard-plug-in-battery
+    jobType: homewizard_plug_in_battery
+    specSlug: homewizard_plug_in_battery_api_v2
+    vendor: HomeWizard
+    displayName: HomeWizard plug-in battery
+    description: Poll HomeWizard plug-in battery measurement endpoint.
+    documentationUrl: https://api-documentation.homewizard.com/docs/api/measurement
+    tags: [homewizard, battery, local-api]
+    defaults:
+      baseUrl: ""
+      pollIntervalMs: 30000
+      minimumPollIntervalMs: 5000
+    credentialAuth:
+      anyOf:
+        - [bearerToken]
+        - [apiKey]
+        - [username, password]
+      detail: Provide bearerToken or apiKey, or username and password for Basic auth
+    credentialFields:
+      - key: baseUrl
+        label: Base URL
+        required: true
+        type: text
+        placeholder: http://192.168.1.50
+      - key: username
+        label: HTTP username
+        required: false
+        type: text
+      - key: password
+        label: HTTP password
+        required: false
+        type: password
+      - key: apiKey
+        label: API key
+        required: false
+        type: password
+      - key: bearerToken
+        label: API bearer token
+        required: false
+        type: password
